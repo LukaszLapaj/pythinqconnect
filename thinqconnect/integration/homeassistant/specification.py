@@ -201,7 +201,10 @@ CLIMATE_STATE_MAP = {
             ),
         },
         support_temperature_range_key=ThinQProperty.TWO_SET_ENABLED,
-        fan_mode_keys=(ThinQProperty.WIND_STEP, ThinQProperty.WIND_STRENGTH),
+        # Prefer WIND_STRENGTH (mapped from windStrengthDetail when present) so the climate
+        # fan_mode exposes the named, finer-grained speeds (incl. NATURE/quiet) instead of the
+        # numeric windStep 1-5. windStep is still exposed as a standalone number entity.
+        fan_mode_keys=(ThinQProperty.WIND_STRENGTH, ThinQProperty.WIND_STEP),
         humidity_key=ThinQProperty.HUMIDITY,
         swing_mode_key=ThinQProperty.WIND_ROTATE_UP_DOWN,
         swing_horizontal_mode_key=ThinQProperty.WIND_ROTATE_LEFT_RIGHT,

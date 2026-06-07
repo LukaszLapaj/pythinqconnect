@@ -29,6 +29,7 @@ class AirConditionerProfile(ConnectDeviceProfile):
                 "filterInfo": Resource.FILTER_INFO,
                 "display": Resource.DISPLAY,
                 "windDirection": Resource.WIND_DIRECTION,
+                "runState": Resource.RUN_STATE,
             },
             profile_map={
                 "airConJobMode": {
@@ -108,6 +109,11 @@ class AirConditionerProfile(ConnectDeviceProfile):
                 "windDirection": {
                     "rotateUpDown": Property.WIND_ROTATE_UP_DOWN,
                     "rotateLeftRight": Property.WIND_ROTATE_LEFT_RIGHT,
+                    "stepUpDown": Property.WIND_STEP_UP_DOWN,
+                    "stepLeftRight": Property.WIND_STEP_LEFT_RIGHT,
+                },
+                "runState": {
+                    "currentState": Property.CURRENT_STATE,
                 },
             },
             custom_resources=["twoSetTemperature", "temperatureInUnits", "twoSetTemperatureInUnits"],
@@ -440,3 +446,9 @@ class AirConditionerDevice(ConnectBaseDevice):
 
     async def set_wind_rotate_left_right(self, wind_rotate_left_right: bool) -> dict | None:
         return await self.do_attribute_command(Property.WIND_ROTATE_LEFT_RIGHT, wind_rotate_left_right)
+
+    async def set_wind_step_up_down(self, wind_step_up_down: int | str) -> dict | None:
+        return await self.do_attribute_command(Property.WIND_STEP_UP_DOWN, wind_step_up_down)
+
+    async def set_wind_step_left_right(self, wind_step_left_right: int | str) -> dict | None:
+        return await self.do_attribute_command(Property.WIND_STEP_LEFT_RIGHT, wind_step_left_right)

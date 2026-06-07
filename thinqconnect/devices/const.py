@@ -281,6 +281,8 @@ class Property(StrEnum):
     WIND_ROTATE_LEFT_RIGHT = auto()
     WIND_ROTATE_UP_DOWN = auto()
     WIND_STEP = auto()
+    WIND_STEP_LEFT_RIGHT = auto()
+    WIND_STEP_UP_DOWN = auto()
     WIND_STRENGTH = auto()
     WIND_TEMPERATURE = auto()
     WIND_VOLUME = auto()
